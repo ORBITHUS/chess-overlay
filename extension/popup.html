@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:280px;font:13px system-ui,sans-serif;background:#0e1116;color:#e6e9ee}
+h1{font-size:13px;margin:0;padding:10px 12px;border-bottom:1px solid #232a33;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px}.row label{flex:1}
+input[type=number],select{width:92px;box-sizing:border-box;background:#161b22;color:#e6e9ee;border:1px solid #2d3540;border-radius:4px;padding:3px 5px;font:inherit}
+button{background:#161b22;color:#8b95a3;border:1px solid #2d3540;border-radius:4px;padding:3px 8px;font:inherit;cursor:pointer}
+select{width:116px}
+.foot{padding:8px 12px 10px;display:flex;justify-content:flex-end}
+</style></head><body>
+<h1>Chess Overlay <input type="checkbox" id="on"></h1>
+<div class="row"><label for="engine">Engine</label><select id="engine"><option value="stockfish">Stockfish 19</option><option value="pawn">Pawn</option></select></div>
+<div class="row"><label for="movetime">Think time (ms)</label><input type="number" id="movetime" min="20" step="100"></div>
+<div class="row"><label for="lines">Moves shown</label><input type="number" id="lines" min="1" max="8"></div>
+<div class="row"><label for="minBoard">Smallest board (px)</label><input type="number" id="minBoard" min="0" step="10"></div>
+<div class="row"><label for="maxBoards">Boards per page</label><input type="number" id="maxBoards" min="1" max="20"></div>
+<div class="row"><label for="label">Score label</label><input type="checkbox" id="label"></div>
+<div class="foot"><button id="reset">Reset</button></div>
+<script src="settings.js"></script><script src="popup.js"></script></body></html>

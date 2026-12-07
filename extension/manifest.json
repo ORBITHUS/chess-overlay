@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Overlay",
+  "version": "1.0.0",
+  "description": "Best move arrows on lichess.org and chess.com boards, from Stockfish 19 or Pawn running in your browser.",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lichess.org/*",
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "lib/chess.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess Overlay",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Show or hide the arrows"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
