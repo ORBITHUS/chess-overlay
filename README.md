@@ -1,8 +1,14 @@
+![Chess Overlay](store/images/marquee-1400x560.png)
+
 # Chess Overlay
 
 A Chrome extension that draws the engine's best move on the chess board you are looking at on lichess.org or chess.com. The engine runs inside your browser: Stockfish 19 (WebAssembly) or [Pawn](https://github.com/d3xvn/pawn), a tiny neural network that plays without search. Nothing is sent anywhere.
 
-![Arrows on a lichess board](store/images/shot-1.png)
+| | |
+|---|---|
+| ![The best move, on the board](store/images/shot-1.png) | ![Know their best reply](store/images/shot-2.png) |
+| ![Find the only move](store/images/shot-3.png) | ![lichess.org and chess.com](store/images/shot-4.png) |
+| ![Runs in your browser](store/images/shot-5.png) | ![Chess Overlay](store/images/promo-440x280.png) |
 
 ## Install
 
