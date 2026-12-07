@@ -33,6 +33,7 @@ Settings
 • Engine
 • Think time
 • Number of moves shown
+• Weak moves hidden, shown in red, or shown as normal, and how much worse a move must be to count as weak
 • Smallest board and boards per page
 • Score label on or off
 
@@ -40,6 +41,8 @@ Arrow colours
 • Green: the side at the bottom of the board is to move.
 • Blue: the side at the top is to move.
 • Dashed outline: the side to move had to be guessed (a position opened with no last move shown).
+• Red (if you choose it): a move that is much worse than the best one.
+When only one move holds the position, only its arrow is drawn and the label says "only move".
 
 Private by design: no data collected, no accounts, no network requests.
 
@@ -54,11 +57,11 @@ Open source (GPL-3.0). Stockfish is GPL-3.0; Pawn by Deven Joshi is MIT; chess.j
 
 **Graphic assets:**
 - Store icon: comes from the package (`extension/icons/128.png`).
-- Screenshots (1280 x 800): `shot-1.png` (lichess, white to move), `shot-2.png` (chess.com), `shot-3.png` (black at the bottom, the side at the top to move, blue arrows), `shot-4.png` (mate in one), `shot-5.png` (settings).
+- Screenshots (1280 x 800): `shot-1.png` (lichess, white to move), `shot-2.png` (chess.com), `shot-3.png` (black at the bottom, the side at the top to move, blue arrows), `shot-4.png` (mate in one, the only move), `shot-5.png` (settings).
 - Small promo tile (440 x 280): `promo-440x280.png`
 - Marquee promo tile (1400 x 560): `marquee-1400x560.png`
 
-**Official URL:** none. **Homepage URL:** the GitHub repository. **Support URL:** the repository's Issues page.
+**Official URL:** none. **Homepage URL:** `https://github.com/ORBITHUS/chess-overlay`. **Support URL:** `https://github.com/ORBITHUS/chess-overlay/issues`.
 
 ## Privacy tab
 
@@ -72,7 +75,7 @@ Shows a chess engine's best moves as arrows on the chess board the user is viewi
 
 - `storage`:
 ```
-Saves the user's settings: on or off, which engine, think time, how many moves to show, board size limits and whether the score label is shown.
+Saves the user's settings: on or off, which engine, think time, how many moves to show, how weak moves are shown, board size limits and whether the score label is shown.
 ```
 - `offscreen`:
 ```
@@ -90,7 +93,7 @@ The content script reads where the pieces stand on the chess board on these two 
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** `https://github.com/<account>/chess-overlay/blob/main/PRIVACY.md`
+**Privacy policy URL:** `https://github.com/ORBITHUS/chess-overlay/blob/main/PRIVACY.md`
 
 ## Distribution tab
 

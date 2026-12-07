@@ -13,6 +13,8 @@ select{width:116px}
 <div class="row"><label for="lines">Moves shown</label><input type="number" id="lines" min="1" max="8"></div>
 <div class="row"><label for="minBoard">Smallest board (px)</label><input type="number" id="minBoard" min="0" step="10"></div>
 <div class="row"><label for="maxBoards">Boards per page</label><input type="number" id="maxBoards" min="1" max="20"></div>
+<div class="row"><label for="weak">Weak moves</label><select id="weak"><option value="hide">Hide</option><option value="red">Red</option><option value="show">Show</option></select></div>
+<div class="row"><label for="blunder">Weak if it loses (% win chance)</label><input type="number" id="blunder" min="0" max="100" step="1"></div>
 <div class="row"><label for="label">Score label</label><input type="checkbox" id="label"></div>
 <div class="foot"><button id="reset">Reset</button></div>
 <script src="settings.js"></script><script src="popup.js"></script></body></html>

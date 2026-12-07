@@ -7,4 +7,6 @@ globalThis.CHO_DEFAULTS = {
   minBoard: 160,         // smallest board (px across) that gets arrows
   maxBoards: 4,          // boards on one page that get arrows, largest first
   label: true,           // the score label above the board
+  weak: 'hide',          // a weak move among the faint ones: hide | red | show
+  blunder: 15,           // weak = gives up more than this many points of win chance (0 to 100) against the best move
 };

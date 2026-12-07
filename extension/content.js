@@ -226,6 +226,9 @@
     return P.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(' ');
   }
 
+  // win chance (0 to 100) for the side to move, lichess's curve; engine scores are from the side to move's view
+  const winChance = l => l.mate != null ? (l.mate > 0 ? 100 : 0) : 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * l.cp)) - 1);
+
   const score = (l, turn) => {
     if (l.mate != null) { const m = turn === 'w' ? l.mate : -l.mate; return m > 0 ? '#' + m : '#-' + -m; }
     if (l.cp == null) return '';
@@ -250,15 +253,23 @@
         try { sans.push(g.move({from: l.pv[0].slice(0, 2), to: l.pv[0].slice(2, 4), promotion: l.pv[0][4] || 'q'}).san); g.undo(); }
         catch (e) { sans.push(l.pv[0]); }
       });
+      // a move that gives up more than S.blunder points of win chance against the best one is weak: hidden, red or shown
+      const bestWin = winChance(res.lines[0]);
+      const weak = res.lines.map((l, i) => i > 0 && bestWin - winChance(l) > S.blunder);
+      const only = res.lines.length > 1 && weak.slice(1).every(Boolean);
       for (let i = res.lines.length - 1; i >= 0; i--) {
+        if (weak[i] && S.weak === 'hide') continue;
         const u = res.lines[i].pv[0], [x0, y0] = centre(u.slice(0, 2), st.black), [x1, y1] = centre(u.slice(2, 4), st.black);
         const best = i === 0, dashed = best && st.pos.how === 'guess';
-        svg += `<polygon points="${arrow(x0, y0, x1, y1, best ? 0.2 : 0.11)}" fill="rgba(${col},${best ? 0.85 : 0.5})"` +
+        const fill = weak[i] && S.weak === 'red' ? 'rgba(255,77,79,0.55)' : `rgba(${col},${best ? 0.85 : 0.5})`;
+        svg += `<polygon points="${arrow(x0, y0, x1, y1, best ? 0.2 : 0.11)}" fill="${fill}"` +
                (dashed ? ` stroke="rgba(255,255,255,.9)" stroke-width="0.03" stroke-dasharray="0.08 0.06"` : '') + '/>';
       }
-      text = `${turn === 'w' ? 'White' : 'Black'}: ${sans[0]} ${score(res.lines[0], turn)}`;
-      ov._lab.title = res.lines.map((l, i) => `${score(l, turn)}  ${sans[i]}`).join('\n') +
+      text = `${turn === 'w' ? 'White' : 'Black'}: ${sans[0]} ${score(res.lines[0], turn)}${only ? ' · only move' : ''}`;
+      ov._lab.title = res.lines.map((l, i) => `${score(l, turn)}  ${sans[i]}${weak[i] ? '  (weak)' : ''}`).join('\n') +
         `\n${res.engine}${st.pos.how === 'guess' ? ' · side to move guessed' : ''}`;
+      ov.dataset.weak = weak.map(w => w ? 1 : 0).join('');
+      ov.dataset.only = only ? '1' : '';
     }
     // what is drawn, on the overlay itself (tools/e2e.py reads it)
     Object.assign(ov.dataset, {fen: st.game ? st.game.fen() : '', how: st.pos ? st.pos.how : '',

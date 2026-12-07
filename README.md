@@ -18,7 +18,8 @@ It works in Chrome, Edge and Brave. Firefox has no offscreen documents, which th
 
 - The best move is a bold arrow and the next best moves are faint ones. The arrows are green when the side at the bottom of the board is to move and blue when the side at the top is. The best arrow has a dashed outline when the side to move had to be guessed.
 - The label above the board gives side, move and score, for example `White: Nf3 +0.31`. Scores are from white's point of view, as both sites show them; `#3` means mate in 3. Hover the label for every line.
-- **Alt+Shift+C** hides or shows the arrows. The toolbar button opens the settings: on or off, engine, think time, moves shown, smallest board, boards per page, score label.
+- A faint move that gives up more than 15 points of win chance against the best move is weak: hidden by default, or drawn in red, or shown as normal. When every other move is weak, only the best arrow shows and the label adds `only move`.
+- **Alt+Shift+C** hides or shows the arrows. The toolbar button opens the settings: on or off, engine, think time, moves shown, smallest board, boards per page, weak moves and their threshold, score label.
 
 Please respect fair play: lichess and chess.com do not allow engine help in games against other people.
 
