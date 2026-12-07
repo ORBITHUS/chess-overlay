@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chess Overlay",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Best move arrows on lichess.org and chess.com boards, from Stockfish 19 or Pawn running in your browser.",
   "permissions": [
     "storage",

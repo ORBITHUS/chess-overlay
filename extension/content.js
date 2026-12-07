@@ -105,7 +105,7 @@
     if (st.game && st.pl && st.pl !== pl) {
       const prev = st.game.fen().split(' ');
       for (const turn of [prev[1], prev[1] === 'w' ? 'b' : 'w']) {
-        const f = [prev[0], turn, prev[2], turn === prev[1] ? prev[3] : '-', '0', '1'].join(' ');
+        const f = [prev[0], turn, prev[2], turn === prev[1] ? prev[3] : '-', prev[4], prev[5]].join(' ');   // keep the counters
         if (!valid(f)) continue;
         const g = new Chess(f);
         for (const m of g.moves({verbose: true})) {
@@ -181,7 +181,7 @@
       if (st.game.isGameOver()) { st.result = {over: true}; show(st, el); continue; }
       st.result = {thinking: true};
       show(st, el);
-      const fen = pos.fen;
+      const fen = st.game.fen();           // chess.js drops an en passant square no pawn can use; send and match that form
       chrome.runtime.sendMessage({to: 'background', type: 'analyse', fen, engine: S.engine, movetime: S.movetime, lines: S.lines})
         .then(res => {
           if (!res || res.superseded || !st.game || st.game.fen() !== fen) return;

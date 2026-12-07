@@ -4,7 +4,7 @@ Everything the developer dashboard asks for, ready to paste. Images are in `stor
 
 ## Package
 
-Upload `chess-overlay-1.0.0.zip`: the `extension` folder zipped with `manifest.json` at the zip's root.
+Upload `chess-overlay-1.0.1.zip`: the `extension` folder zipped with `manifest.json` at the zip's root.
 
 ## Store listing tab
 
@@ -57,7 +57,7 @@ Open source (GPL-3.0). Stockfish is GPL-3.0; Pawn by Deven Joshi is MIT; chess.j
 
 **Graphic assets:**
 - Store icon: comes from the package (`extension/icons/128.png`).
-- Screenshots (1280 x 800): `shot-1.png` (lichess, white to move), `shot-2.png` (chess.com), `shot-3.png` (black at the bottom, the side at the top to move, blue arrows), `shot-4.png` (mate in one, the only move), `shot-5.png` (settings).
+- Screenshots (1280 x 800), in this order: `shot-1.png` (chess.com bot game, your move), `shot-2.png` (the bot's turn: its best reply in blue), `shot-3.png` (a lichess puzzle: the only move, the losing ones in red), `shot-4.png` (lichess analysis), `shot-5.png` (settings).
 - Small promo tile (440 x 280): `promo-440x280.png`
 - Marquee promo tile (1400 x 560): `marquee-1400x560.png`
 
@@ -88,7 +88,7 @@ The content script reads where the pieces stand on the chess board on these two 
 
 **Are you using remote code?** No, I am not using remote code. (Everything, including the WebAssembly engine, is in the package.)
 
-**Data usage:** tick none of the data types. Tick all three certifications:
+**Data usage:** tick **Website content** only (the extension reads the chess board from lichess and chess.com pages; Google's user data FAQ counts data handled only on the device, so it is disclosed; it never leaves the browser). Tick all three certifications:
 - I do not sell or transfer user data to third parties, outside of the approved use cases.
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
