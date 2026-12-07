@@ -1,6 +1,6 @@
-"""Icons and store promo images (no text, as the store asks): a corner of a board with a green arrow.
+"""The extension's icons: a dark tile, a corner of a board and a green arrow (the promo images come from tools/promo.py).
 
-    python3 tools/art.py      -> extension/icons/{16,32,48,128}.png, store/images/{promo-440x280,marquee-1400x560}.png
+    python3 tools/art.py      -> extension/icons/{16,32,48,128}.png
 """
 import math
 from pathlib import Path
@@ -50,31 +50,5 @@ def icons():
         small.resize((n, n), Image.LANCZOS).save(out / f"{n}.png")
 
 
-def scene(W, H, sq, ox, oy, arrows):
-    """A board running off the edges, two-tone, with arrows: green best, faint green and blue others."""
-    im = Image.new("RGB", (W, H), (22, 21, 18))
-    d = ImageDraw.Draw(im, "RGBA")
-    cols, rows = W // sq + 3, H // sq + 3
-    for r in range(-1, rows):
-        for c in range(-1, cols):
-            x, y = ox + c * sq, oy + r * sq
-            d.rectangle([x, y, x + sq - 1, y + sq - 1], fill=(240, 217, 181) if (r + c) % 2 == 0 else (181, 136, 99))
-    for (c0, r0, c1, r1, w, col, a) in arrows:
-        cx = lambda c: ox + (c + 0.5) * sq
-        cy = lambda r: oy + (r + 0.5) * sq
-        arrow(d, cx(c0), cy(r0), cx(c1), cy(r1), sq * w, col + (a,), DARK + (90,))
-    return im
-
-
-def promo():
-    imgs = ROOT / "store" / "images"
-    imgs.mkdir(parents=True, exist_ok=True)
-    scene(440, 280, 70, -20, -45, [(1, 3, 3, 1, 0.22, GREEN, 235), (4, 3, 4, 1, 0.13, GREEN, 140),
-                                   (5, 0, 3, 2, 0.13, BLUE, 150)]).save(imgs / "promo-440x280.png")
-    scene(1400, 560, 112, -40, -60, [(3, 4, 5, 2, 0.22, GREEN, 235), (6, 4, 6, 2, 0.13, GREEN, 140), (8, 1, 6, 3, 0.13, BLUE, 150),
-                                     (10, 3, 11, 1, 0.13, GREEN, 120)]).save(imgs / "marquee-1400x560.png")
-
-
 if __name__ == "__main__":
     icons()
-    promo()

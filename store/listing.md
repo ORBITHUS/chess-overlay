@@ -4,7 +4,7 @@ Everything the developer dashboard asks for, ready to paste. Images are in `stor
 
 ## Package
 
-Upload `chess-overlay-1.0.0.zip` (manifest at the zip's root; made by `tools/package.sh`).
+Upload `chess-overlay-1.0.0.zip`: the `extension` folder zipped with `manifest.json` at the zip's root.
 
 ## Store listing tab
 

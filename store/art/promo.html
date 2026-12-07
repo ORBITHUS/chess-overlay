@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Store promo art: a board in perspective with standing pieces and the glowing best-move arrow.
+     Rendered by tools/promo.py (?layout=marquee | promo). Pieces are injected as window.PIECES (data URIs). -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; overflow: hidden; background: #050a08; }
+  #stage { position: relative; overflow: hidden; }
+  .bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 60% 75% at var(--gx) var(--gy), rgba(61, 220, 151, .22), rgba(61, 220, 151, 0) 60%),
+          radial-gradient(ellipse 90% 90% at 50% 40%, #12241c 0%, #08120e 55%, #030605 100%); }
+  .cam { position: absolute; inset: 0; perspective: var(--persp); perspective-origin: var(--px) var(--py); }
+  .board { position: absolute; left: var(--bx); top: var(--by); width: calc(8 * var(--sq)); height: calc(8 * var(--sq));
+           transform-style: preserve-3d; transform: rotateX(var(--tilt)) rotateZ(var(--turn));
+           box-shadow: 0 0 0 calc(var(--sq) * .09) #2a1d13, 0 0 0 calc(var(--sq) * .12) #120c08,
+                       0 calc(var(--sq) * .6) calc(var(--sq) * 1.4) rgba(0, 0, 0, .7); }
+  .sq { position: absolute; width: var(--sq); height: var(--sq); }
+  .light { background: #efd8b0; } .dark { background: #ad7d55; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(to bottom, rgba(0,0,0,.38), rgba(0,0,0,0) 55%, rgba(255,240,210,.10)); }
+  .pc { position: absolute; width: var(--sq); height: var(--sq); transform-style: preserve-3d; }
+  .pc .shadow { position: absolute; left: 16%; right: 16%; bottom: 20%; height: 24%; border-radius: 50%;
+                background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+  .pc img { position: absolute; left: 9%; width: 82%; bottom: 31%; transform-origin: 50% 100%;
+            transform: rotateZ(calc(-1 * var(--turn))) rotateX(calc(-1 * var(--tilt)));
+            filter: drop-shadow(0 calc(var(--sq) * .03) calc(var(--sq) * .04) rgba(0,0,0,.45)); }
+  svg.arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(1px); }
+  .fog { position: absolute; inset: 0; pointer-events: none;
+         background: linear-gradient(to bottom, rgba(5,10,8,.92) 0%, rgba(5,10,8,.35) var(--fog), rgba(5,10,8,0) calc(var(--fog) + 18%)),
+                     radial-gradient(ellipse 85% 100% at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+</style></head><body><div id="stage"><div class="bg"></div><div class="cam"><div class="board" id="board"></div></div><div class="fog"></div></div>
+<script>
+const L = {
+  // the wide one: the board fills the frame, the arrows' meeting point a little right of centre
+  marquee: {w: 1400, h: 560, sq: 150, tilt: '56deg', turn: '-18deg', persp: '1150px', px: '50%', py: '10%',
+            gx: '60%', gy: '46%', fog: '8%', focus: 'g6', at: [0.62, 0.33]},
+  // the small one: closer, so it reads at half size
+  promo:   {w: 440, h: 280, sq: 104, tilt: '52deg', turn: '-18deg', persp: '700px', px: '50%', py: '5%',
+            gx: '58%', gy: '50%', fog: '4%', focus: 'g6', at: [0.62, 0.58]},
+};
+const layout = new URLSearchParams(location.search).get('layout') || 'marquee';
+const c = L[layout];
+const st = document.getElementById('stage');
+st.style.width = c.w + 'px'; st.style.height = c.h + 'px';
+for (const k of ['sq', 'tilt', 'turn', 'persp', 'px', 'py', 'gx', 'gy', 'fog'])
+  st.style.setProperty('--' + k, typeof c[k] === 'number' ? c[k] + 'px' : c[k]);
+// the idea of Scholar's mate, kept sparse so every piece reads: the queen takes f7, the bishop behind it
+const FEN = '3qkb2/5p2/2n5/4p2Q/2B1P3/8/8/4K3';
+const board = document.getElementById('board');
+const sq = c.sq;
+for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+  const d = document.createElement('div');
+  d.className = 'sq ' + ((r + f) % 2 ? 'dark' : 'light');
+  d.id = 'sq-' + 'abcdefgh'[f] + (8 - r);
+  d.style.left = f * sq + 'px'; d.style.top = r * sq + 'px';
+  board.appendChild(d);
+}
+const shade = document.createElement('div'); shade.className = 'shade'; board.appendChild(shade);
+// arrows lie on the board: the best one bold and glowing, a second one faint
+const centre = s => [s.charCodeAt(0) - 97 + 0.5, 8 - (+s[1]) + 0.5];
+function arrowPts([x0, y0], [x1, y1], w) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const head = Math.min(w * 2.3, L * 0.6), hw = w * 1.55, bx = x1 - ux * head, by = y1 - uy * head;
+  return [[x0 + nx * w / 2, y0 + ny * w / 2], [bx + nx * w / 2, by + ny * w / 2], [bx + nx * hw, by + ny * hw], [x1, y1],
+          [bx - nx * hw, by - ny * hw], [bx - nx * w / 2, by - ny * w / 2], [x0 - nx * w / 2, y0 - ny * w / 2]]
+    .map(p => p.join(',')).join(' ');
+}
+const svg = `<svg class="arrows" viewBox="0 0 8 8" preserveAspectRatio="none"><defs>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.13" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fbf7f"/><stop offset="1" stop-color="#7cf5bd"/></linearGradient></defs>
+  <polygon points="${arrowPts(centre('h5'), centre('e5'), 0.13)}" fill="rgba(76,195,138,.5)" filter="url(#glow)"/>
+  <polygon points="${arrowPts(centre('h5'), centre('f7'), 0.24)}" fill="url(#g)" filter="url(#glow)"/>
+</svg>`;
+// light from the arrow falling on the board around it
+const [ax, ay] = centre('g6');
+board.insertAdjacentHTML('beforeend', `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(
+  ellipse ${2.6 * sq}px ${1.9 * sq}px at ${ax * sq}px ${ay * sq}px, rgba(61,220,151,.26), rgba(61,220,151,0) 100%)"></div>`);
+board.insertAdjacentHTML('beforeend', svg);
+// pieces stand up, back rows first so nearer ones overlap them
+let r = 0, f = 0;
+const pieces = [];
+for (const ch of FEN) {
+  if (ch === '/') { r++; f = 0; continue; }
+  if (/\d/.test(ch)) { f += +ch; continue; }
+  pieces.push({r, f, key: (ch === ch.toUpperCase() ? 'w' : 'b') + ch.toUpperCase()});
+  f++;
+}
+for (const p of pieces) {
+  const d = document.createElement('div');
+  d.className = 'pc';
+  d.style.left = p.f * sq + 'px'; d.style.top = p.r * sq + 'px';
+  d.innerHTML = `<div class="shadow"></div><img src="${window.PIECES[p.key]}">`;
+  board.appendChild(d);
+}
+// move the board until the focus square sits where the frame wants it (the projection is not linear, so a few rounds)
+let bx = 0, by = 0;
+board.style.left = '0px'; board.style.top = '0px';
+const target = [c.w * c.at[0], c.h * c.at[1]];
+for (let i = 0; i < 8; i++) {
+  const r = document.getElementById('sq-' + c.focus).getBoundingClientRect();
+  bx += target[0] - (r.left + r.width / 2); by += target[1] - (r.top + r.height / 2);
+  board.style.left = bx + 'px'; board.style.top = by + 'px';
+}
+window.READY = true;
+</script></body></html>

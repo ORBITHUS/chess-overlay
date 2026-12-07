@@ -45,7 +45,8 @@ Please respect fair play: lichess and chess.com do not allow engine help in game
 node tools/test_pawn.js ref.json      # the JavaScript Pawn against Pawn's MLX code (make ref.json with tools/pawn_ref.py)
 xvfb-run -a python3 tools/e2e.py      # loads the extension in Chromium, plays moves on lichess.org, checks every position
 xvfb-run -a python3 tools/e2e.py --site chesscom --black
-python3 tools/art.py                  # icons and promo images
+python3 tools/art.py                  # icons
+python3 tools/promo.py                # promo tile and marquee (store/art/promo.html, a 3D board drawn in Chromium)
 xvfb-run -a python3 tools/store_shots.py   # store screenshots
 ```
 
