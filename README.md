@@ -6,7 +6,7 @@ A Chrome extension that draws the engine's best move on the chess board you are 
 
 ## Install
 
-From the Chrome Web Store (link once published), or from source:
+From the Chrome Web Store (link once published), or from the [latest release](https://github.com/ORBITHUS/chess-overlay/releases/latest): download the zip, unzip it into a folder, open `chrome://extensions`, turn on Developer mode, click Load unpacked and pick that folder. Or from source:
 
 1. Download this repository (Code, Download ZIP) and unzip it.
 2. Open `chrome://extensions` and turn on Developer mode.
